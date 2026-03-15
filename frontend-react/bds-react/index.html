@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة تطوير الأعمال - BDS System</title>
+    <style>
+        /* إعادة توجيه للنسخة الكاملة */
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: rtl;
+        }
+        
+        .redirect-container {
+            background: white;
+            color: #2c3e50;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .description {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .countdown {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="redirect-container">
+        <div class="logo">🏢</div>
+        <h1 class="title">نظام إدارة تطوير الأعمال</h1>
+        <p class="description">
+            النسخة الكاملة من النظام مع جميع الوحدات:<br>
+            العقود | الفرص الاستثمارية | المواقع | التقارير | إدارة المستخدمين | الإعدادات
+        </p>
+        
+        <a href="index-complete.html" class="btn">دخول إلى النظام الكامل</a>
+        
+        <div class="countdown" id="countdown">
+            سيتم التوجيه تلقائياً خلال <span id="timer">5</span> ثوان...
+        </div>
+    </div>
+
+    <script>
+        let countdown = 5;
+        const timerElement = document.getElementById('timer');
+        
+        const interval = setInterval(() => {
+            countdown--;
+            timerElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(interval);
+                window.location.href = 'index-complete.html';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
+

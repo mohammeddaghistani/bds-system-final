@@ -1,0 +1,17 @@
+# Railway Configuration
+# هذا الملف يحتوي على إعدادات النشر المطلوبة لـ Railway
+
+[build]
+  builder = "DOCKERFILE"
+
+[deploy]
+  restartPolicyType = "ON_FAILURE"
+  restartPolicyMaxRetries = 10
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+
+# ملاحظة مهمة:
+# - تأكد من ضبط Root Directory في إعدادات Railway إلى: backend
+# - أو ضع Dockerfile في المجلد الجذر

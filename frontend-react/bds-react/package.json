@@ -1,0 +1,12 @@
+{
+  "name": "bds-frontend",
+  "version": "3.0.0",
+  "description": "BDS System Frontend - Business Development System",
+  "scripts": {
+    "build": "echo 'Build complete - Static HTML ready for deployment'"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "author": "شركة البلد الأمين",
+  "license": "MIT"
+}

@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة تطوير الأعمال - BDS System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background: #f8f9fa;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+        
+        /* تسجيل الدخول */
+        .login-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        
+        label {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            text-align: right;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+        
+        .demo-users {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: right;
+            font-size: 14px;
+        }
+        
+        /* النظام الرئيسي */
+        .main-system {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            right: 0;
+            top: 0;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .sidebar.closed {
+            transform: translateX(100%);
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid #34495e;
+            text-align: center;
+        }
+        
+        .sidebar-header h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .menu-item {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            border-right: 4px solid transparent;
+        }
+        
+        .menu-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .menu-item.active {
+            background: rgba(52, 152, 219, 0.2);
+            border-right-color: #3498db;
+        }
+        
+        .menu-item i {
+            margin-left: 12px;
+            width: 20px;
+        }
+        
+        /* المحتوى الرئيسي */
+        .main-content {
+            margin-right: 280px;
+            transition: margin-right 0.3s ease;
+            min-height: 100vh;
+        }
+        
+        .main-content.expanded {
+            margin-right: 0;
+        }
+        
+        /* الشريط العلوي */
+        .header {
+            background: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .menu-toggle:hover {
+            background: #ecf0f1;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* صفحات المحتوى */
+        .page {
+            padding: 30px;
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 15px;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .page-description {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        /* البطاقات والإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-right: 4px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card.success { border-right-color: #27ae60; }
+        .stat-card.warning { border-right-color: #f39c12; }
+        .stat-card.danger { border-right-color: #e74c3c; }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        /* الجداول */
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .table-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        th {
+            background: #f8f9fa;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-active { background: #d5f4e6; color: #27ae60; }
+        .status-pending { background: #fef5e7; color: #f39c12; }
+        .status-completed { background: #dbeafe; color: #3498db; }
+        
+        /* النماذج */
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        /* الخرائط */
+        .map-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .map-placeholder {
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        /* الرسوم البيانية */
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            border-radius: 10px;
+        }
+        
+        /* الرسائل والتنبيهات */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-right: 4px solid;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            border-color: #27ae60;
+            color: #155724;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #f39c12;
+            color: #856404;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            border-color: #e74c3c;
+            color: #721c24;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                transform: translateX(100%);
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .page {
+                padding: 20px;
+            }
+        }
+        
+        /* أيقونات بسيطة */
+        .icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* تأثيرات التحميل */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login-page" class="login-container">
+        <div class="login-card">
+            <div class="logo">🏢 BDS System</div>
+            <div class="subtitle">نظام إدارة تطوير الأعمال</div>
+            
+            <div id="login-alert" class="alert alert-danger hidden"></div>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <button type="submit" class="btn" id="login-btn">دخول</button>
+            </form>
+            
+            <div class="demo-users">
+                <h4>🔑 المستخدمين التجريبيين</h4>
+                <p><strong>admin</strong> / Admin@123 (مدير عام)</p>
+                <p><strong>manager</strong> / Admin@123 (مدير)</p>
+                <p><strong>employee1</strong> / Admin@123 (موظف)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- النظام الرئيسي -->
+    <div id="main-system" class="main-system">
+        <!-- الشريط الجانبي -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>نظام BDS</h3>
+                <p>إدارة تطوير الأعمال</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-page="dashboard">
+                    <i class="icon">📊</i> لوحة المعلومات
+                </div>
+                <div class="menu-item" data-page="contracts">
+                    <i class="icon">📄</i> العقود
+                </div>
+                <div class="menu-item" data-page="opportunities">
+                    <i class="icon">💼</i> الفرص الاستثمارية
+                </div>
+                <div class="menu-item" data-page="locations">
+                    <i class="icon">🗺️</i> المواقع
+                </div>
+                <div class="menu-item" data-page="reports">
+                    <i class="icon">📈</i> التقارير
+                </div>
+                <div class="menu-item" data-page="users">
+                    <i class="icon">👥</i> إدارة المستخدمين
+                </div>
+                <div class="menu-item" data-page="settings">
+                    <i class="icon">⚙️</i> الإعدادات
+                </div>
+            </div>
+        </nav>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content" id="main-content">
+            <!-- الشريط العلوي -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menu-toggle">☰</button>
+                    <h2 id="page-title">لوحة المعلومات</h2>
+                </div>
+                
+                <div class="user-info">
+                    <span id="user-name">المستخدم</span>
+                    <div class="user-avatar" id="user-avatar">م</div>
+                    <button class="btn btn-danger btn-sm" onclick="logout()">خروج</button>
+                </div>
+            </header>
+
+            <!-- صفحة لوحة المعلومات -->
+            <section id="dashboard-page" class="page active">
+                <div class="page-header">
+                    <h1 class="page-title">لوحة المعلومات</h1>
+                    <p class="page-description">نظرة شاملة على أداء الشركة والمشاريع الحالية</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-contracts">127</div>
+                        <div class="stat-label">إجمالي العقود</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-number" id="total-revenue">15.2M</div>
+                        <div class="stat-label">إجمالي الإيرادات (ر.س)</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-number" id="active-opportunities">23</div>
+                        <div class="stat-label">الفرص النشطة</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-number" id="total-locations">89</div>
+                        <div class="stat-label">المواقع المُدارة</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">آخر النشاطات</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>النشاط</th>
+                                <th>العميل</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-activities">
+                            <tr>
+                                <td>توقيع عقد جديد</td>
+                                <td>شركة الأمان</td>
+                                <td>2026-03-15</td>
+                                <td><span class="status-badge status-completed">مكتمل</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- صفحة العقود -->
+            <section id="contracts-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">إدارة العقود</h1>
+                    <p class="page-description">متابعة وإدارة جميع العقود والمشاريع</p>
+                </div>
+
+                <div class="form-container">
+                    <h3>إضافة عقد جديد</h3>
+                    <form id="contract-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>عنوان العقد</label>
+                                <input type="text" id="contract-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label>العميل</label>
+                                <input type="text" id="contract-client" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>قيمة العقد (ر.س)</label>
+                                <input type="number" id="contract-amount" required>
+                            </div>
+                            <div class="form-group">
+                                <label>الموقع</label>
+                                <input type="text" id="contract-location" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>وصف العقد</label>
+                            <textarea id="contract-description" placeholder="تفاصيل إضافية عن العقد..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">إضافة العقد</button>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">العقود الحالية</h3>
+                        <button class="btn btn-sm btn-success" onclick="refreshContracts()">تحديث</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>العقد</th>
+                                <th>العميل</th>
+                                <th>القيمة</th>
+                                <th>الموقع</th>
+                                <th>التقدم</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contracts-table"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- صفحة الفرص الاستثمارية -->
+            <section id="opportunities-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">الفرص الاستثمارية</h1>
+                    <p class="page-description">استكشاف وإدارة الفرص الاستثمارية المتاحة</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">الفرص المتاحة</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">قيد الدراسة</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">محجوزة</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-number">12.5M</div>
+                        <div class="stat-label">إجمالي الاستثمار</div>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h3>إضافة فرصة استثمارية</h3>
+                    <form id="opportunity-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>عنوان المشروع</label>
+                                <input type="text" id="opp-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label>القطاع</label>
+                                <select id="opp-sector" required>
+                                    <option value="">اختر القطاع</option>
+                                    <option value="طاقة">طاقة</option>
+                                    <option value="تقنية">تقنية</option>
+                                    <option value="عقارات">عقارات</option>
+                                    <option value="لوجستيات">لوجستيات</option>
+                                    <option value="سياحة">سياحة</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>قيمة الاستثمار (ر.س)</label>
+                                <input type="number" id="opp-amount" required>
+                            </div>
+                            <div class="form-group">
+                                <label>الموعد النهائي</label>
+                                <input type="date" id="opp-deadline" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>وصف المشروع</label>
+                            <textarea id="opp-description" placeholder="تفاصيل المشروع والفرصة الاستثمارية..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">إضافة الفرصة</button>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">الفرص المتاحة</h3>
+                        <button class="btn btn-sm btn-success" onclick="refreshOpportunities()">تحديث</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المشروع</th>
+                                <th>القطاع</th>
+                                <th>الاستثمار</th>
+                                <th>الإمكانية</th>
+                                <th>الموعد النهائي</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opportunities-table"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- صفحة المواقع -->
+            <section id="locations-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">إدارة المواقع</h1>
+                    <p class="page-description">خرائط ومواقع المشاريع والمكاتب</p>
+                </div>
+
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        🗺️ خريطة تفاعلية - المملكة العربية السعودية
+                        <br><small>الرياض | جدة | الدمام | المدينة | تبوك</small>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h3>إضافة موقع جديد</h3>
+                    <form id="location-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>اسم الموقع</label>
+                                <input type="text" id="location-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>نوع الموقع</label>
+                                <select id="location-type" required>
+                                    <option value="">اختر النوع</option>
+                                    <option value="مكتب">مكتب</option>
+                                    <option value="فرع">فرع</option>
+                                    <option value="مشروع">موقع مشروع</option>
+                                    <option value="مستودع">مستودع</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>العنوان</label>
+                            <input type="text" id="location-address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>خط العرض</label>
+                                <input type="number" step="any" id="location-lat" placeholder="24.7136">
+                            </div>
+                            <div class="form-group">
+                                <label>خط الطول</label>
+                                <input type="number" step="any" id="location-lng" placeholder="46.6753">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">إضافة الموقع</button>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">المواقع المسجلة</h3>
+                        <button class="btn btn-sm btn-success" onclick="refreshLocations()">تحديث</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الموقع</th>
+                                <th>النوع</th>
+                                <th>العنوان</th>
+                                <th>المشاريع المرتبطة</th>
+                                <th>الإحداثيات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="locations-table"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- صفحة التقارير -->
+            <section id="reports-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">التقارير والتحليلات</h1>
+                    <p class="page-description">تقارير مالية ومتابعة الأداء</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">87%</div>
+                        <div class="stat-label">معدل إنجاز المشاريع</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-number">94%</div>
+                        <div class="stat-label">رضا العملاء</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-number">23%</div>
+                        <div class="stat-label">نمو الإيرادات</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-number">91%</div>
+                        <div class="stat-label">كفاءة الفريق</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>الإيرادات الشهرية</h3>
+                    <div class="chart-placeholder">
+                        📊 رسم بياني - الإيرادات الشهرية<br>
+                        <small>يناير: 850K | فبراير: 1.2M | مارس: 950K</small>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>توزيع العقود حسب القطاع</h3>
+                    <div class="chart-placeholder">
+                        🥧 رسم دائري - القطاعات<br>
+                        <small>تقنية 35% | عقارات 28% | طاقة 22% | أخرى 15%</small>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">أفضل العملاء</h3>
+                        <button class="btn btn-sm btn-success" onclick="exportReport()">تصدير تقرير</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>العميل</th>
+                                <th>عدد العقود</th>
+                                <th>إجمالي القيمة</th>
+                                <th>آخر نشاط</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>مجموعة الأمان</td>
+                                <td>3</td>
+                                <td>750,000 ر.س</td>
+                                <td>2026-03-10</td>
+                            </tr>
+                            <tr>
+                                <td>شركة المستقبل</td>
+                                <td>2</td>
+                                <td>920,000 ر.س</td>
+                                <td>2026-03-08</td>
+                            </tr>
+                            <tr>
+                                <td>شركة النور</td>
+                                <td>4</td>
+                                <td>500,000 ر.س</td>
+                                <td>2026-03-05</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- صفحة إدارة المستخدمين -->
+            <section id="users-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">إدارة المستخدمين</h1>
+                    <p class="page-description">إضافة وإدارة مستخدمي النظام والصلاحيات</p>
+                </div>
+
+                <div class="form-container">
+                    <h3>إضافة مستخدم جديد</h3>
+                    <form id="user-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>اسم المستخدم</label>
+                                <input type="text" id="user-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>البريد الإلكتروني</label>
+                                <input type="email" id="user-email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>الدور</label>
+                                <select id="user-role" required>
+                                    <option value="">اختر الدور</option>
+                                    <option value="admin">مدير</option>
+                                    <option value="manager">مشرف</option>
+                                    <option value="employee">موظف</option>
+                                    <option value="coordinator">منسق</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>القسم</label>
+                                <select id="user-department" required>
+                                    <option value="">اختر القسم</option>
+                                    <option value="المالية">المالية</option>
+                                    <option value="العمليات">العمليات</option>
+                                    <option value="المشاريع">المشاريع</option>
+                                    <option value="التسويق">التسويق</option>
+                                    <option value="الموارد البشرية">الموارد البشرية</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>كلمة المرور</label>
+                            <input type="password" id="user-password" required>
+                        </div>
+                        <button type="submit" class="btn">إضافة المستخدم</button>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">المستخدمون المسجلون</h3>
+                        <button class="btn btn-sm btn-success" onclick="refreshUsers()">تحديث</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المستخدم</th>
+                                <th>البريد</th>
+                                <th>الدور</th>
+                                <th>القسم</th>
+                                <th>تاريخ الانضمام</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- صفحة الإعدادات -->
+            <section id="settings-page" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">إعدادات النظام</h1>
+                    <p class="page-description">تخصيص وإعداد النظام</p>
+                </div>
+
+                <div class="form-container">
+                    <h3>الإعدادات العامة</h3>
+                    <form id="settings-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>اسم الشركة</label>
+                                <input type="text" id="company-name" value="شركة البلد الأمين">
+                            </div>
+                            <div class="form-group">
+                                <label>العملة الافتراضية</label>
+                                <select id="currency">
+                                    <option value="SAR" selected>ريال سعودي (ر.س)</option>
+                                    <option value="USD">دولار أمريكي ($)</option>
+                                    <option value="EUR">يورو (€)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>المنطقة الزمنية</label>
+                                <select id="timezone">
+                                    <option value="Asia/Riyadh" selected>الرياض (GMT+3)</option>
+                                    <option value="Asia/Dubai">دبي (GMT+4)</option>
+                                    <option value="UTC">توقيت عالمي (UTC)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>اللغة</label>
+                                <select id="language">
+                                    <option value="ar" selected>العربية</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin-top: 30px; margin-bottom: 15px;">إعدادات التنبيهات</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="notifications" checked> 
+                                    تفعيل التنبيهات
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="auto-backup" checked> 
+                                    النسخ الاحتياطي التلقائي
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn">حفظ الإعدادات</button>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">معلومات النظام</h3>
+                    </div>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><strong>إصدار النظام</strong></td>
+                                <td>3.0.0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>آخر تحديث</strong></td>
+                                <td>2026-03-15</td>
+                            </tr>
+                            <tr>
+                                <td><strong>آخر نسخة احتياطية</strong></td>
+                                <td>2026-03-14 20:00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>عدد المستخدمين</strong></td>
+                                <td>6 مستخدمين</td>
+                            </tr>
+                            <tr>
+                                <td><strong>مساحة البيانات</strong></td>
+                                <td>245 MB</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- إعدادات API -->
+    <script src="config.js"></script>
+    <script>
+        // إعدادات النظام
+        const API_BASE = window.API_CONFIG ? window.API_CONFIG.BASE_URL : 'https://YOUR-PROJECT-NAME.up.railway.app';
+        
+        let currentUser = null;
+        let currentPage = 'dashboard';
+        
+        // عناصر DOM
+        const loginPage = document.getElementById('login-page');
+        const mainSystem = document.getElementById('main-system');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        const menuToggle = document.getElementById('menu-toggle');
+        
+        // بيانات مؤقتة للعرض
+        let contractsData = [];
+        let opportunitiesData = [];
+        let locationsData = [];
+        let usersData = [];
+        
+        // تسجيل الدخول
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await login();
+        });
+        
+        async function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const loginBtn = document.getElementById('login-btn');
+            const alertDiv = document.getElementById('login-alert');
+            
+            if (!username || !password) {
+                showAlert('يرجى إدخال اسم المستخدم وكلمة المرور', 'danger');
+                return;
+            }
+            
+            loginBtn.innerHTML = 'جاري تسجيل الدخول... <span class="spinner"></span>';
+            loginBtn.disabled = true;
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.user) {
+                    currentUser = data.user;
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('token', data.access_token);
+                    
+                    showMainSystem();
+                } else {
+                    showAlert(data.message || 'بيانات تسجيل الدخول غير صحيحة', 'danger');
+                }
+            } catch (error) {
+                showAlert('خطأ في الاتصال بالخادم', 'danger');
+                console.error('Login error:', error);
+            }
+            
+            loginBtn.innerHTML = 'دخول';
+            loginBtn.disabled = false;
+        }
+        
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('login-alert');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            alertDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                alertDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        function showMainSystem() {
+            loginPage.style.display = 'none';
+            mainSystem.style.display = 'block';
+            
+            // عرض معلومات المستخدم
+            document.getElementById('user-name').textContent = currentUser.username;
+            document.getElementById('user-avatar').textContent = currentUser.username.charAt(0).toUpperCase();
+            
+            // تحميل البيانات
+            loadDashboardData();
+            loadAllData();
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            
+            loginPage.style.display = 'flex';
+            mainSystem.style.display = 'none';
+            
+            // مسح الحقول
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+        
+        // إدارة القائمة الجانبية
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('closed');
+            mainContent.classList.toggle('expanded');
+        });
+        
+        // التنقل بين الصفحات
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const page = item.dataset.page;
+                navigateToPage(page);
+            });
+        });
+        
+        function navigateToPage(page) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            
+            // إظهار الصفحة المطلوبة
+            document.getElementById(page + '-page').classList.add('active');
+            document.querySelector(`[data-page="${page}"]`).classList.add('active');
+            
+            // تحديث العنوان
+            const titles = {
+                dashboard: 'لوحة المعلومات',
+                contracts: 'إدارة العقود',
+                opportunities: 'الفرص الاستثمارية',
+                locations: 'إدارة المواقع',
+                reports: 'التقارير والتحليلات',
+                users: 'إدارة المستخدمين',
+                settings: 'إعدادات النظام'
+            };
+            document.getElementById('page-title').textContent = titles[page] || 'النظام';
+            
+            currentPage = page;
+            
+            // تحميل بيانات الصفحة
+            switch(page) {
+                case 'contracts':
+                    loadContractsData();
+                    break;
+                case 'opportunities':
+                    loadOpportunitiesData();
+                    break;
+                case 'locations':
+                    loadLocationsData();
+                    break;
+                case 'users':
+                    loadUsersData();
+                    break;
+            }
+        }
+        
+        // تحميل بيانات لوحة المعلومات
+        async function loadDashboardData() {
+            try {
+                const response = await fetch(`${API_BASE}/api/dashboard/stats`);
+                const data = await response.json();
+                
+                if (data.stats) {
+                    document.getElementById('total-contracts').textContent = data.stats.totalContracts;
+                    document.getElementById('total-revenue').textContent = (data.stats.totalAmount / 1000000).toFixed(1) + 'M';
+                    document.getElementById('active-opportunities').textContent = data.stats.activeContracts;
+                    document.getElementById('total-locations').textContent = data.stats.clients;
+                }
+                
+                // تحديث النشاطات الأخيرة
+                if (data.recentActivities) {
+                    const tbody = document.getElementById('recent-activities');
+                    tbody.innerHTML = data.recentActivities.map(activity => `
+                        <tr>
+                            <td>${activity.action}</td>
+                            <td>${activity.client}</td>
+                            <td>${activity.date}</td>
+                            <td><span class="status-badge status-completed">مكتمل</span></td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+        
+        // تحميل بيانات العقود
+        async function loadContractsData() {
+            try {
+                const response = await fetch(`${API_BASE}/api/contracts`);
+                const data = await response.json();
+                
+                contractsData = data.contracts || [];
+                updateContractsTable();
+            } catch (error) {
+                console.error('Error loading contracts:', error);
+            }
+        }
+        
+        function updateContractsTable() {
+            const tbody = document.getElementById('contracts-table');
+            tbody.innerHTML = contractsData.map(contract => `
+                <tr>
+                    <td>${contract.title}</td>
+                    <td>${contract.client}</td>
+                    <td>${contract.amount.toLocaleString()} ر.س</td>
+                    <td>${contract.location || 'غير محدد'}</td>
+                    <td>
+                        <div style="background: #ecf0f1; height: 8px; border-radius: 4px;">
+                            <div style="background: #3498db; height: 100%; width: ${contract.progress || 0}%; border-radius: 4px;"></div>
+                        </div>
+                        ${contract.progress || 0}%
+                    </td>
+                    <td>
+                        <span class="status-badge status-${contract.status === 'active' ? 'active' : contract.status === 'completed' ? 'completed' : 'pending'}">
+                            ${contract.status === 'active' ? 'نشط' : contract.status === 'completed' ? 'مكتمل' : 'معلق'}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // تحميل بيانات الفرص
+        async function loadOpportunitiesData() {
+            try {
+                const response = await fetch(`${API_BASE}/api/opportunities`);
+                const data = await response.json();
+                
+                opportunitiesData = data.opportunities || [];
+                updateOpportunitiesTable();
+            } catch (error) {
+                console.error('Error loading opportunities:', error);
+            }
+        }
+        
+        function updateOpportunitiesTable() {
+            const tbody = document.getElementById('opportunities-table');
+            tbody.innerHTML = opportunitiesData.map(opp => `
+                <tr>
+                    <td>${opp.title}</td>
+                    <td>${opp.sector}</td>
+                    <td>${(opp.amount / 1000000).toFixed(1)}M ر.س</td>
+                    <td>
+                        <span class="status-badge ${opp.potential === 'عالي' ? 'status-completed' : opp.potential === 'متوسط' ? 'status-pending' : 'status-active'}">
+                            ${opp.potential}
+                        </span>
+                    </td>
+                    <td>${opp.deadline}</td>
+                    <td>
+                        <span class="status-badge status-${opp.status === 'متاح' ? 'active' : opp.status === 'محجوز' ? 'pending' : 'completed'}">
+                            ${opp.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // تحميل بيانات المواقع
+        async function loadLocationsData() {
+            try {
+                const response = await fetch(`${API_BASE}/api/locations`);
+                const data = await response.json();
+                
+                locationsData = data.locations || [];
+                updateLocationsTable();
+            } catch (error) {
+                console.error('Error loading locations:', error);
+            }
+        }
+        
+        function updateLocationsTable() {
+            const tbody = document.getElementById('locations-table');
+            tbody.innerHTML = locationsData.map(location => `
+                <tr>
+                    <td>${location.name}</td>
+                    <td>${location.type}</td>
+                    <td>${location.address}</td>
+                    <td>${location.projects ? location.projects.length + ' مشروع' : '0 مشروع'}</td>
+                    <td>${location.lat}, ${location.lng}</td>
+                </tr>
+            `).join('');
+        }
+        
+        // تحميل بيانات المستخدمين
+        async function loadUsersData() {
+            try {
+                const response = await fetch(`${API_BASE}/api/users`);
+                const data = await response.json();
+                
+                usersData = data.users || [];
+                updateUsersTable();
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+        
+        function updateUsersTable() {
+            const tbody = document.getElementById('users-table');
+            tbody.innerHTML = usersData.map(user => `
+                <tr>
+                    <td>${user.username}</td>
+                    <td>${user.email}</td>
+                    <td>${getRoleInArabic(user.role)}</td>
+                    <td>${user.department || 'غير محدد'}</td>
+                    <td>${user.joinDate || 'غير محدد'}</td>
+                    <td><span class="status-badge status-active">نشط</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        function getRoleInArabic(role) {
+            const roles = {
+                'super_admin': 'مدير عام',
+                'admin': 'مدير',
+                'manager': 'مشرف',
+                'employee': 'موظف',
+                'coordinator': 'منسق',
+                'supervisor': 'مشرف'
+            };
+            return roles[role] || role;
+        }
+        
+        // معالجة النماذج
+        document.getElementById('contract-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await submitContract();
+        });
+        
+        async function submitContract() {
+            const formData = {
+                title: document.getElementById('contract-title').value,
+                client: document.getElementById('contract-client').value,
+                amount: parseInt(document.getElementById('contract-amount').value),
+                location: document.getElementById('contract-location').value,
+                description: document.getElementById('contract-description').value
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/contracts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    document.getElementById('contract-form').reset();
+                    await loadContractsData();
+                    showNotification('تم إضافة العقد بنجاح', 'success');
+                }
+            } catch (error) {
+                showNotification('حدث خطأ أثناء إضافة العقد', 'error');
+            }
+        }
+        
+        // باقي النماذج
+        document.getElementById('opportunity-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await submitOpportunity();
+        });
+        
+        async function submitOpportunity() {
+            const formData = {
+                title: document.getElementById('opp-title').value,
+                sector: document.getElementById('opp-sector').value,
+                amount: parseInt(document.getElementById('opp-amount').value),
+                deadline: document.getElementById('opp-deadline').value,
+                description: document.getElementById('opp-description').value,
+                potential: 'متوسط'
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/opportunities`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    document.getElementById('opportunity-form').reset();
+                    await loadOpportunitiesData();
+                    showNotification('تم إضافة الفرصة بنجاح', 'success');
+                }
+            } catch (error) {
+                showNotification('حدث خطأ أثناء إضافة الفرصة', 'error');
+            }
+        }
+        
+        // التنبيهات
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'}`;
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.left = '20px';
+            notification.style.zIndex = '9999';
+            notification.style.minWidth = '300px';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // تحديث البيانات
+        function refreshContracts() { loadContractsData(); }
+        function refreshOpportunities() { loadOpportunitiesData(); }
+        function refreshLocations() { loadLocationsData(); }
+        function refreshUsers() { loadUsersData(); }
+        
+        function exportReport() {
+            showNotification('جاري تصدير التقرير...', 'success');
+            // هنا يمكن إضافة منطق تصدير حقيقي
+        }
+        
+        // تحميل جميع البيانات
+        async function loadAllData() {
+            await Promise.all([
+                loadContractsData(),
+                loadOpportunitiesData(),
+                loadLocationsData(),
+                loadUsersData()
+            ]);
+        }
+        
+        // فحص حالة تسجيل الدخول عند التحميل
+        window.addEventListener('load', () => {
+            const savedUser = localStorage.getItem('user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainSystem();
+            }
+        });
+        
+        // تسجيل الدخول بـ Enter
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && loginPage.style.display !== 'none') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
